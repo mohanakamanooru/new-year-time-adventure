@@ -120,7 +120,7 @@ function App() {
               <h2>Explore the story</h2>
               <div className="scene-grid">
                 {scenes.map((scene, i) => <a key={scene.title} className={route.scene === i ? 'selected' : ''} href={`#scene-${number(i + 1)}`} aria-current={route.scene === i ? 'step' : undefined}>
-                  <img src={art(`scene-${number(i + 1)}`)} alt="" loading="lazy" />
+                  <img src={art(`thumb-${number(i + 1)}`)} alt="" loading="lazy" />
                   <span><small>{number(i + 1)}</small>{scene.title}</span>
                 </a>)}
               </div>
