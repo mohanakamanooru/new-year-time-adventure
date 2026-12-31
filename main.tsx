@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { scenes } from './story'
 import './style.css'
 
-const images = import.meta.glob<string>('./*.png', { eager: true, query: '?url', import: 'default' })
+const images = import.meta.glob<string>(['./scene-*.png', './hero-*.png'], { eager: true, query: '?url', import: 'default' })
 const art = (name: string) => images[`./${name}.png`]
 const number = (n: number) => String(n).padStart(2, '0')
 const heroes = [
@@ -15,7 +15,7 @@ const heroes = [
 function readRoute() {
   const hash = window.location.hash.slice(1)
   if (hash === 'credits') return { page: 'credits', scene: 0 }
-  const match = /^scene-(\d+)$/.exec(hash)
+  const match = /^scene-([0-9]+)$/.exec(hash)
   const scene = match ? Math.min(scenes.length - 1, Math.max(0, Number(match[1]) - 1)) : 0
   return { page: 'story', scene }
 }
@@ -29,9 +29,7 @@ function App() {
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [])
-  const go = (index: number) => {
-    window.location.hash = `scene-${number(index + 1)}`
-  }
+  const go = (index: number) => { window.location.hash = `scene-${number(index + 1)}` }
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if (credits || event.altKey || event.ctrlKey || event.metaKey ||
@@ -116,15 +114,6 @@ function App() {
               </div>
               {notice && <p className="notice" role="status">{notice}</p>}
             </article>
-            <section className="index">
-              <h2>Explore the story</h2>
-              <div className="scene-grid">
-                {scenes.map((scene, i) => <a key={scene.title} className={route.scene === i ? 'selected' : ''} href={`#scene-${number(i + 1)}`} aria-current={route.scene === i ? 'step' : undefined}>
-                  <img src={art(`thumb-${number(i + 1)}`)} alt="" loading="lazy" />
-                  <span><small>{number(i + 1)}</small>{scene.title}</span>
-                </a>)}
-              </div>
-            </section>
           </>
         )}
       </main>
