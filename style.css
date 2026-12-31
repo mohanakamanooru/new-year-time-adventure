@@ -1,0 +1,62 @@
+:root{font-family:Inter,ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#f7f1df;background:#14152d;font-synthesis:none;text-rendering:optimizeLegibility;--gold:#ffca54;--muted:#c4c3d7;--panel:#222440}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;background:radial-gradient(ellipse at 80% 0%,#34325e 0%,transparent 42%),#14152d}
+a{color:inherit;text-decoration:none}
+button,a{touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffdc79;outline-offset:4px}
+.topbar{border-bottom:1px solid #ffffff1f;background:#14152de8}
+.navwrap{max-width:1080px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.12rem;letter-spacing:-.04em}
+.brandmark{width:36px;height:36px;display:grid;place-items:center;background:var(--gold);color:#211935;border-radius:10px;transform:rotate(-8deg);font-size:1.5rem}
+nav{display:flex;gap:5px}
+nav a{padding:9px 13px;border-radius:20px;color:var(--muted);font-weight:700;font-size:.9rem}
+nav a.active{background:#343453;color:var(--gold)}
+.shell{max-width:1000px;margin:0 auto;padding:36px 24px 52px}
+.heading,.credits{max-width:840px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;color:var(--gold);font-size:.72rem;font-weight:850}
+.spark{font-size:1rem}
+h1,h2,h3,p{margin:0}
+h1{font-family:Georgia,serif;font-weight:900;font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.055em;margin:9px 0 12px;color:#fff4d6}
+.intro{font-size:clamp(1rem,2vw,1.18rem);color:var(--muted);line-height:1.6}
+.reader{max-width:840px;margin:25px auto 0;background:var(--panel);border:1px solid #ffffff22;border-radius:22px;overflow:hidden;box-shadow:0 20px 65px #0004}
+.readerbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-size:.85rem;font-weight:800;letter-spacing:.04em}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:5px}
+.share{border:1px solid #ffffff32;color:#f5eacb;background:transparent;border-radius:20px;padding:7px 13px;font-size:.85rem;font-weight:700}
+.artframe{background:#101127;display:flex;justify-content:center;overflow:hidden}
+.sceneart{width:100%;max-height:580px;object-fit:contain;display:block}
+.storybody{padding:22px 25px 16px}
+.storybody h2,.credits h2,.index h2{font-family:Georgia,serif;font-size:clamp(1.55rem,3vw,2.2rem);letter-spacing:-.035em}
+.storybody h2{margin:5px 0 8px}
+.storybody p,.credits p{line-height:1.65;color:#e0ddec}
+blockquote{margin:13px 0 0;padding:9px 14px;border-left:3px solid var(--gold);color:#ffdb80;background:#ffca5410;font-weight:700;border-radius:0 8px 8px 0}
+.progress{height:4px;background:#ffffff16}
+.progress span{height:100%;display:block;background:var(--gold)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px}
+.primary,.secondary{border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:.92rem;white-space:nowrap}
+.primary{background:var(--gold);color:#21172c}
+.secondary{background:#343653;color:#f6eccc}
+.secondary:disabled{opacity:.4;cursor:default}
+.count,.muted{color:var(--muted)}
+.count{font-variant-numeric:tabular-nums;font-size:.8rem}
+.notice{padding:0 20px 12px;color:var(--gold)}
+.index{max-width:840px;margin:34px auto 0}
+.index h2{margin-bottom:15px}
+.scene-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.scene-grid a,.hero-card,.creditnames{background:var(--panel);border:1px solid #ffffff21;border-radius:13px;overflow:hidden}
+.scene-grid a.selected{border-color:var(--gold)}
+.scene-grid img{width:100%;aspect-ratio:1.6;object-fit:cover;display:block}
+.scene-grid a span{display:block;padding:9px;font-size:.78rem;font-weight:750;line-height:1.35}
+small{color:var(--gold);display:block;margin-bottom:3px}
+.creditnames{padding:18px;margin:22px 0}
+.creditnames h2{font-size:1.4rem}
+.creditnames .muted,.credits .muted{font-size:.9rem;color:var(--muted);margin:8px 0 18px}
+.hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+.hero-card img{width:100%;display:block}
+.hero-card div{padding:14px}
+.hero-card p{font-size:.92rem;color:var(--muted)}
+.linkbutton{display:inline-block}
+footer{text-align:center;color:var(--muted);border-top:1px solid #ffffff20;padding:20px;font-size:.85rem}
+footer span{color:var(--gold)}
+@media(max-width:650px){.shell{padding:25px 14px 36px}.navwrap{padding:10px 14px}.brand{font-size:1rem}.brandmark{width:30px;height:30px}nav a{padding:8px}.reader{border-radius:15px;margin-top:18px}.storybody{padding:17px}.controls{padding:13px 12px}.primary,.secondary{padding:10px 11px;font-size:.82rem}.scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{gap:9px}.hero-card div{padding:9px}.hero-card h3{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
