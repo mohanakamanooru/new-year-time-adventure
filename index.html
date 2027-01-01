@@ -3,12 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#14152d" />
     <meta name="description" content="A colourful, kid-created New Year time-travel comic. Read all ten scenes and meet the creative team." />
     <title>The Midnight Colour Quest · New Year Comic</title>
+    <style>
+      #new-year-welcome{box-sizing:border-box;width:min(1100px,96vw);max-width:96vw;max-height:96dvh;padding:12px;border:1px solid #cba34b;border-radius:18px;background:#101127;color:#fff4d6;text-align:center;overflow:auto;box-shadow:0 18px 70px #0008}
+      #new-year-welcome::backdrop{background:#0b0b20ed}
+      #new-year-welcome img{display:block;width:100%;height:auto;max-height:72dvh;object-fit:contain;border-radius:10px}
+      #new-year-welcome button{margin:12px 0 2px;padding:12px 25px;border:0;border-radius:12px;background:#ffca54;color:#21172c;font:800 1rem system-ui;cursor:pointer}
+      #new-year-welcome button:focus-visible{outline:3px solid white;outline-offset:3px}
+    </style>
   </head>
   <body>
+    <dialog id="new-year-welcome" aria-label="Happy New Year greeting">
+      <img src="./new-year-card.png" alt="Happy New Year 2027! From Trishul, Nisha, Shriman and Taniha. Four illustrated children celebrate under fireworks." />
+      <form method="dialog"><button type="submit">Enter the comic →</button></form>
+    </dialog>
     <div id="root"></div>
+    <script>
+      if (!window.location.hash) document.getElementById('new-year-welcome').showModal();
+    </script>
     <script type="module" src="/main.tsx"></script>
   </body>
 </html>
